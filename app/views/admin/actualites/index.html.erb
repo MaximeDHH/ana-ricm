@@ -1,0 +1,54 @@
+<% content_for :title, "Actualités" %>
+
+<div class="admin-page">
+  <div class="admin-page-header">
+    <div>
+      <h1 class="admin-page-title">Actualités</h1>
+      <p class="admin-page-count"><%= @actualites.count %> article<%= "s" if @actualites.count != 1 %></p>
+    </div>
+    <%= link_to "Nouvelle actualité", new_admin_actualite_path, class: "admin-btn-primary" %>
+  </div>
+
+  <% if @actualites.any? %>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Date de publication</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @actualites.each do |a| %>
+            <tr>
+              <td class="admin-td-title"><%= a.titre %></td>
+              <td class="admin-td-date">
+                <%= a.date_publication&.strftime("%-d %B %Y") %>
+              </td>
+              <td>
+                <% if a.publie? %>
+                  <span class="admin-badge admin-badge--publie">Publié</span>
+                <% else %>
+                  <span class="admin-badge admin-badge--brouillon">Brouillon</span>
+                <% end %>
+              </td>
+              <td class="admin-td-actions">
+                <%= link_to "Modifier", edit_admin_actualite_path(a), class: "admin-action-link" %>
+                <%= button_to "Supprimer", admin_actualite_path(a), method: :delete,
+                    class: "admin-action-delete",
+                    data: { confirm: "Supprimer « #{a.titre} » ?" } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="admin-empty">
+      Aucune actualité pour l'instant.
+      <%= link_to "Créer la première", new_admin_actualite_path %>
+    </div>
+  <% end %>
+</div>

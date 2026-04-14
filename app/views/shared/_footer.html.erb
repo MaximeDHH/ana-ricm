@@ -1,0 +1,56 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">
+        <span class="brand-icon">&#9670;</span>
+        <span class="brand-text"><span class="brand-ana">ANA</span> RICM</span>
+      </div>
+      <p class="footer-desc">
+        Association Nationale des Anciens du Régiment d'Infanterie-Chars de Marine.
+        Fondée le 15 mars 1930.
+      </p>
+      <address class="footer-address">
+        ANA RICM<br>
+        46 bis, Rue Jean Mermoz — BP 50679<br>
+        86023 Poitiers Cedex
+      </address>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Navigation</h4>
+      <ul class="footer-links">
+        <li><%= link_to "Accueil",      root_path %></li>
+        <li><%= link_to "Actualités",   actualites_path %></li>
+        <li><%= link_to "Organisation", organisation_path %></li>
+        <li><%= link_to "Histoire",     histoire_path %></li>
+        <li><%= link_to "Contact",      contact_path %></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Sections</h4>
+      <ul class="footer-links">
+        <li><%= link_to "1re Section",        "#" %></li>
+        <li><%= link_to "Section Grand Ouest", "#" %></li>
+        <li><%= link_to "4e Section",          "#" %></li>
+        <li><%= link_to "8e Section",          "#" %></li>
+        <li><%= link_to "Délégués dép.",        "#" %></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Liens utiles</h4>
+      <ul class="footer-links">
+        <li><%= link_to "Adhérer",            adhesion_path %></li>
+        <li><%= link_to "Facebook",           "#" %></li>
+        <li><%= link_to "Administrateur site", "#" %></li>
+        <li><%= link_to "Mentions légales",    "#" %></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; <%= Date.current.year %> ANA RICM — Tous droits réservés</span>
+    <span>Site officiel de l'association nationale des anciens du RICM</span>
+  </div>
+</footer>

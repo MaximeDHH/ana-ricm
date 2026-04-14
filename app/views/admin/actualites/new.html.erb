@@ -1,0 +1,14 @@
+<% content_for :title, "Nouvelle actualité" %>
+
+<div class="admin-page">
+  <div class="admin-page-header">
+    <div>
+      <h1 class="admin-page-title">Nouvelle actualité</h1>
+    </div>
+    <%= link_to "← Retour", admin_actualites_path, class: "admin-btn-secondary" %>
+  </div>
+
+  <div class="admin-form-card">
+    <%= render "form", actualite: @actualite %>
+  </div>
+</div>

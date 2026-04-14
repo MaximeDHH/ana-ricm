@@ -1,0 +1,45 @@
+<%= form_with model: [:admin, actualite], local: true do |f| %>
+
+  <% if actualite.errors.any? %>
+    <div class="admin-form-errors">
+      <ul>
+        <% actualite.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="admin-form-group">
+    <%= f.label :titre, "Titre", class: "admin-label" %>
+    <%= f.text_field :titre, class: "admin-input", placeholder: "Titre de l'actualité" %>
+  </div>
+
+  <div class="admin-form-row">
+    <div class="admin-form-group">
+      <%= f.label :date_publication, "Date de publication", class: "admin-label" %>
+      <%= f.date_field :date_publication, class: "admin-input" %>
+    </div>
+    <div class="admin-form-group admin-form-group--checkbox">
+      <label class="admin-checkbox-label">
+        <%= f.check_box :publie, class: "admin-checkbox" %>
+        <span>Publier sur le site</span>
+      </label>
+      <p class="admin-helper">Si décoché, l'article reste en brouillon.</p>
+    </div>
+  </div>
+
+  <div class="admin-form-group">
+    <%= f.label :contenu, "Contenu", class: "admin-label" %>
+    <%= f.text_area :contenu, class: "admin-textarea",
+        placeholder: "Contenu de l'actualité…", rows: 12 %>
+    <p class="admin-helper">Séparez les paragraphes par une ligne vide.</p>
+  </div>
+
+  <div class="admin-form-actions">
+    <%= f.submit actualite.persisted? ? "Enregistrer les modifications" : "Créer l'actualité",
+        class: "admin-btn-primary" %>
+    <%= link_to "Annuler", admin_actualites_path, class: "admin-btn-secondary" %>
+  </div>
+
+<% end %>

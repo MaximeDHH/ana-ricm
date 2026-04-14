@@ -1,0 +1,192 @@
+/* ── Section Adhésion ── */
+
+.adhesion-section {
+  background-color: var(--navy-mid);
+  padding: 5rem 0;
+  border-top: 1px solid rgba(184, 146, 42, 0.15);
+}
+
+.adhesion-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.adhesion-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+}
+
+.adhesion-intro {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(245, 240, 232, 0.7);
+  margin: 0 0 2rem;
+}
+
+.adhesion-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.adhesion-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-title {
+  font-family: var(--font-nav);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin: 0.2rem 0 0.25rem;
+}
+
+.step-text {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.55);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Cartes PDF */
+.adhesion-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pdf-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: rgba(13, 27, 42, 0.5);
+  border: 1px solid rgba(184, 146, 42, 0.2);
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  cursor: pointer;
+}
+
+.pdf-card:hover {
+  border-color: var(--gold);
+  background-color: rgba(184, 146, 42, 0.05);
+}
+
+.pdf-icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: rgba(184, 146, 42, 0.12);
+  border: 1px solid rgba(184, 146, 42, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: var(--gold);
+}
+
+.pdf-info {
+  flex: 1;
+}
+
+.pdf-nom {
+  font-family: var(--font-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  margin: 0 0 0.2rem;
+}
+
+.pdf-desc {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.5);
+  margin: 0;
+}
+
+.pdf-arrow {
+  color: rgba(184, 146, 42, 0.5);
+  font-size: 0.9rem;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.pdf-card:hover .pdf-arrow {
+  color: var(--gold);
+  transform: translateX(3px);
+}
+
+/* Tarifs */
+.tarifs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background-color: rgba(184, 146, 42, 0.15);
+  margin-top: 0.75rem;
+}
+
+.tarif {
+  background-color: var(--navy-mid);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.tarif-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.tarif-label {
+  font-family: var(--font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.5);
+  margin-top: 0.35rem;
+}
+
+.tarifs-note {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: rgba(245, 240, 232, 0.45);
+  margin-top: 1rem;
+  line-height: 1.6;
+}

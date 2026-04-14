@@ -1,0 +1,49 @@
+<% content_for :title, "Actualités" %>
+<% content_for :description, "Retrouvez toutes les actualités de l'Association Nationale des Anciens du RICM." %>
+
+<!-- ── En-tête ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb">
+      <%= link_to "Accueil", root_path %><span>·</span> Actualités
+    </div>
+    <div class="page-header-label">Vie de l'association</div>
+    <h1 class="page-header-title">Actualités</h1>
+    <p class="page-header-lead">
+      Informations officielles, comptes-rendus d'assemblées, évolutions
+      de l'organisation et nouvelles des sections.
+    </p>
+  </div>
+</header>
+
+<!-- ── Liste des actualités ── -->
+<section class="actus-section">
+  <div class="actus-inner">
+
+    <% if @actualites.any? %>
+      <div class="actus-grid">
+        <% @actualites.each do |a| %>
+          <%= link_to actualite_path(a), class: "actu-card" do %>
+            <div class="actu-card-body">
+              <div class="actu-date">
+                <%= a.date_publication.strftime("%-d %B %Y") %>
+              </div>
+              <h2 class="actu-titre"><%= a.titre %></h2>
+              <p class="actu-resume"><%= a.resume(180) %></p>
+            </div>
+            <div class="actu-card-footer">
+              Lire l'article <span>&#8250;</span>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="actus-grid">
+        <div class="actus-empty">
+          Aucune actualité publiée pour le moment.
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</section>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; color: #0d1b2a; margin: 0; padding: 0; }
+    .header { background-color: #0d1b2a; padding: 24px 32px; }
+    .header-title { color: #b8922a; font-size: 18px; font-weight: bold; margin: 0; }
+    .body { padding: 32px; }
+    .field { margin-bottom: 20px; }
+    .label { font-size: 11px; font-weight: bold; text-transform: uppercase;
+             letter-spacing: 0.1em; color: rgba(13,27,42,0.4); margin-bottom: 4px; }
+    .value { font-size: 14px; color: #0d1b2a; line-height: 1.6; }
+    .message-box { background-color: #f5f0e8; padding: 16px 20px;
+                   border-left: 3px solid #b8922a; line-height: 1.7; }
+    .footer { padding: 16px 32px; border-top: 1px solid #ede5d4;
+              font-size: 11px; color: rgba(13,27,42,0.4); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <p class="header-title">ANA RICM — Nouveau message de contact</p>
+  </div>
+  <div class="body">
+    <div class="field">
+      <div class="label">Expéditeur</div>
+      <div class="value"><%= @nom %> &lt;<%= @email %>&gt;</div>
+    </div>
+    <div class="field">
+      <div class="label">Sujet</div>
+      <div class="value"><%= @sujet %></div>
+    </div>
+    <div class="field">
+      <div class="label">Message</div>
+      <div class="message-box"><%= simple_format(@message) %></div>
+    </div>
+  </div>
+  <div class="footer">
+    Message envoyé depuis le formulaire de contact du site anciens-du-ricm.org
+  </div>
+</body>
+</html>

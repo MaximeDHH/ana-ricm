@@ -1,0 +1,29 @@
+<% content_for :title, "Connexion" %>
+
+<div class="admin-login-wrap">
+  <div class="admin-login-box">
+    <div class="admin-login-header">
+      <span class="admin-brand-dot">◆</span>
+      <h1 class="admin-login-title">ANA RICM</h1>
+      <p class="admin-login-sub">Espace administration</p>
+    </div>
+
+    <%= form_with url: admin_login_path, method: :post, local: true do |f| %>
+      <div class="admin-form-group">
+        <%= f.label :email, "Email", class: "admin-label" %>
+        <%= f.email_field :email, class: "admin-input", placeholder: "admin@anciens-du-ricm.org",
+            autofocus: true, autocomplete: "email" %>
+      </div>
+      <div class="admin-form-group">
+        <%= f.label :password, "Mot de passe", class: "admin-label" %>
+        <%= f.password_field :password, class: "admin-input", placeholder: "••••••••",
+            autocomplete: "current-password" %>
+      </div>
+      <%= f.submit "Se connecter", class: "admin-btn-primary admin-btn-full" %>
+    <% end %>
+
+    <div class="admin-login-footer">
+      <%= link_to "← Retour au site", root_path, class: "admin-back-link" %>
+    </div>
+  </div>
+</div>

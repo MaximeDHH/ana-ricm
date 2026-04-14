@@ -1,0 +1,140 @@
+<% content_for :title, "Adhésion" %>
+<% content_for :description, "Rejoignez l'Association Nationale des Anciens du RICM. Formulaires, tarifs et procédure d'adhésion." %>
+
+<!-- ── En-tête ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb">
+      <%= link_to "Accueil", root_path %><span>·</span> Adhésion
+    </div>
+    <div class="page-header-label">Rejoindre l'association</div>
+    <h1 class="page-header-title">Devenir<br><em>membre</em></h1>
+    <p class="page-header-lead">
+      L'ANA RICM accueille les militaires et civils ayant servi au RICM,
+      leurs familles et leurs veuves. Tout militaire en retraite peut également
+      adhérer sous l'appellation « Amis du RICM ».
+    </p>
+  </div>
+</header>
+
+<!-- ── Contenu adhésion ── -->
+<section class="adhesion-page-section">
+  <div class="adhesion-page-inner">
+    <div class="adhesion-page-grid">
+
+      <!-- Colonne gauche : procédure -->
+      <div>
+        <div class="section-label">Procédure</div>
+        <h2 class="adhesion-page-block-title">Comment adhérer ?</h2>
+        <p class="adhesion-page-text">
+          L'adhésion se fait directement auprès de votre section régionale.
+          Formulaire et règlement sont indissociables — l'adhésion est effective
+          à réception des deux documents par votre section.
+        </p>
+
+        <div class="adhesion-steps" style="margin-bottom: 2.5rem;">
+          <div class="adhesion-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <div class="step-title">Identifier votre section</div>
+              <p class="step-text">Repérez la section régionale de votre département dans la liste ci-dessous et prenez contact par email.</p>
+            </div>
+          </div>
+          <div class="adhesion-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <div class="step-title">Télécharger le formulaire</div>
+              <p class="step-text">Choisissez le formulaire adapté à votre situation (ancien/ami ou veuve), complétez-le intégralement.</p>
+            </div>
+          </div>
+          <div class="adhesion-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <div class="step-title">Envoyer dossier + chèque</div>
+              <p class="step-text">Adressez formulaire complété et chèque à l'ordre de <strong>ANA RICM</strong> à votre section régionale.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaires PDF -->
+        <div class="section-label" style="margin-bottom: 1rem;">Formulaires</div>
+
+        <div class="adhesion-cards" style="margin-bottom: 2.5rem;">
+          <a href="#" class="pdf-card">
+            <div class="pdf-icon">&#9632;</div>
+            <div class="pdf-info">
+              <div class="pdf-nom">Anciens &amp; Amis du RICM</div>
+              <p class="pdf-desc">Formulaire d'adhésion — PDF à télécharger et compléter</p>
+            </div>
+            <span class="pdf-arrow">&#8250;</span>
+          </a>
+          <a href="#" class="pdf-card">
+            <div class="pdf-icon">&#9632;</div>
+            <div class="pdf-info">
+              <div class="pdf-nom">Veuves</div>
+              <p class="pdf-desc">Formulaire d'adhésion spécifique — PDF à télécharger et compléter</p>
+            </div>
+            <span class="pdf-arrow">&#8250;</span>
+          </a>
+        </div>
+
+        <!-- Tarifs -->
+        <div class="section-label" style="margin-bottom: 1rem;">Cotisations annuelles</div>
+
+        <div class="tarifs-grid" style="background-color: var(--cream-dark);">
+          <div class="tarif" style="background-color: white;">
+            <div class="tarif-price">22€</div>
+            <div class="tarif-label">Anciens &amp; Amis / an</div>
+          </div>
+          <div class="tarif" style="background-color: white;">
+            <div class="tarif-price">9€</div>
+            <div class="tarif-label">Veuves / an</div>
+          </div>
+        </div>
+        <p class="tarifs-note" style="color: rgba(13,27,42,0.5);">
+          Chèque à l'ordre de <strong>ANA RICM</strong> — à adresser à votre section régionale.
+        </p>
+      </div>
+
+      <!-- Colonne droite : sections contacts -->
+      <div>
+        <div class="section-label">Coordonnées</div>
+        <h2 class="adhesion-page-block-title">Contacter votre section</h2>
+        <p class="adhesion-page-text">
+          Adressez-vous directement à la section régionale de votre département.
+          Pour les régions sans section active, contactez la direction nationale à Poitiers.
+        </p>
+
+        <div class="sections-contact-list">
+          <% Section.actives.each do |s| %>
+            <div class="section-contact-item">
+              <div class="section-contact-num"><%= "%02d" % s.numero %></div>
+              <div>
+                <div class="section-contact-nom"><%= s.nom %></div>
+                <% if s.description.present? %>
+                  <p class="section-contact-siege"><%= s.description %></p>
+                <% end %>
+                <p class="section-contact-siege"><%= s.siege %></p>
+              </div>
+              <% if s.email.present? %>
+                <%= link_to "Écrire", "mailto:#{s.email}", class: "section-contact-email" %>
+              <% end %>
+            </div>
+          <% end %>
+
+          <!-- Direction nationale -->
+          <div class="section-contact-item">
+            <div class="section-contact-num" style="font-size:1rem; color: rgba(13,27,42,0.2);">DN</div>
+            <div>
+              <div class="section-contact-nom">Direction Nationale</div>
+              <p class="section-contact-siege">46 bis, Rue Jean Mermoz — 86023 Poitiers Cedex</p>
+              <p class="section-contact-siege">Pour les adhérents hors sections actives</p>
+            </div>
+            <%= link_to "Contacter", contact_path, class: "section-contact-email" %>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

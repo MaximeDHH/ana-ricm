@@ -1,0 +1,137 @@
+<% content_for :title, "Organisation" %>
+<% content_for :description, "Direction nationale et sections régionales de l'Association Nationale des Anciens du RICM." %>
+
+<!-- ── En-tête ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb">
+      <%= link_to "Accueil", root_path %><span>·</span> Organisation
+    </div>
+    <div class="page-header-label">Structure de l'association</div>
+    <h1 class="page-header-title">Organisation<br><em>nationale</em></h1>
+    <p class="page-header-lead">
+      L'ANA RICM est organisée autour d'une direction nationale basée à Poitiers
+      et de sections régionales réparties sur l'ensemble du territoire.
+    </p>
+  </div>
+</header>
+
+<!-- ── Direction nationale + Sections ── -->
+<section class="org-section">
+  <div class="org-inner">
+
+    <!-- Direction nationale -->
+    <div class="direction-block">
+      <div>
+        <div class="direction-info-label">Siège social</div>
+        <h2 class="direction-title">Direction nationale</h2>
+        <p class="direction-text">
+          La direction nationale coordonne l'ensemble des activités de l'association,
+          assure la liaison entre les sections régionales et représente l'ANA RICM
+          auprès des instances militaires et civiles.
+        </p>
+        <p class="direction-text">
+          Le bureau national est composé d'un président, d'un secrétaire général
+          et d'un trésorier, élus lors de l'assemblée générale annuelle.
+        </p>
+        <%= link_to "Nous contacter", contact_path, class: "btn-primary" %>
+      </div>
+
+      <div>
+        <div class="direction-contact">
+          <div class="direction-contact-item">
+            <span class="contact-item-label">Adresse</span>
+            <address style="font-style:normal; line-height:1.6;">
+              ANA RICM<br>
+              46 bis, Rue Jean Mermoz — BP 50679<br>
+              86023 Poitiers Cedex
+            </address>
+          </div>
+          <div class="direction-contact-item">
+            <span class="contact-item-label">Fondée</span>
+            <span>15 mars 1930</span>
+          </div>
+          <div class="direction-contact-item">
+            <span class="contact-item-label">Statut</span>
+            <span>Association loi 1901</span>
+          </div>
+          <div class="direction-contact-item">
+            <span class="contact-item-label">Cotisation</span>
+            <span>22 € / an (anciens &amp; amis) · 9 € / an (veuves)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sections régionales -->
+    <div class="org-sections-header">
+      <div class="section-label">Organisation territoriale</div>
+      <h2 class="section-title">Sections régionales</h2>
+    </div>
+
+    <div class="org-sections-grid">
+      <% @sections.each do |s| %>
+        <div class="org-section-card <%= 'org-section-card--dissoute' unless s.active? %>">
+          <div class="org-section-top">
+            <div>
+              <div class="org-section-nom"><%= s.nom %></div>
+              <% if s.description.present? %>
+                <p class="org-section-description"><%= s.description %></p>
+              <% end %>
+            </div>
+            <div class="org-section-numero"><%= "%02d" % s.numero %></div>
+          </div>
+          <div class="org-section-footer">
+            <span class="org-section-siege"><%= s.siege %></span>
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <% if s.email.present? %>
+                <%= link_to s.email, "mailto:#{s.email}", class: "org-section-email" %>
+              <% end %>
+              <% if s.active? %>
+                <span class="badge-active">Active</span>
+              <% else %>
+                <span class="badge-dissoute">Dissoute</span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Trombinoscope -->
+    <% if @membres.any? %>
+      <div style="margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--cream-dark);">
+        <div class="trombi-header">
+          <div>
+            <div class="section-label">Membres du bureau</div>
+            <h2 class="section-title">Trombinoscope</h2>
+          </div>
+        </div>
+
+        <div class="trombi-grid">
+          <% @membres.each do |m| %>
+            <div class="membre-card">
+              <div class="membre-photo">
+                <% if m.respond_to?(:photo) && m.photo.attached? %>
+                  <%= image_tag m.photo, alt: "#{m.prenom} #{m.nom}" %>
+                <% else %>
+                  <div class="membre-photo-placeholder">
+                    <%= m.prenom.to_s.first.upcase %><%= m.nom.to_s.first.upcase %>
+                  </div>
+                <% end %>
+              </div>
+              <div class="membre-info">
+                <div class="membre-nom"><%= m.prenom %> <%= m.nom %></div>
+                <div class="membre-role"><%= m.role %></div>
+                <% if m.section.present? %>
+                  <div class="membre-section"><%= m.section.nom %></div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+  </div>
+</section>

@@ -1,0 +1,235 @@
+<% content_for :title, "Accueil" %>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <div class="hero-badge">
+        <%= image_tag "insigne-ana-ricm.png", alt: "Insigne ANA RICM", class: "hero-badge-insigne" %>
+        <div class="hero-badge-rule"></div>
+        <div class="hero-badge-body">
+          <span class="hero-badge-title">ANA RICM</span>
+          <span class="hero-badge-sub">Fondée en 1930 · Site officiel</span>
+        </div>
+      </div>
+
+      <h1 class="hero-title">
+        Anciens du
+        <span class="accent">RICM</span>
+      </h1>
+      <p class="hero-subtitle">Association Nationale · Depuis 1930</p>
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-lead">
+        Bienvenue sur le site officiel de l'ANA RICM. Notre association
+        regroupe militaires et civils ayant servi au Régiment d'Infanterie-Chars
+        de Marine, unis par les mêmes valeurs de fraternité, de mémoire et de tradition.
+      </p>
+
+      <div class="hero-actions">
+        <%= link_to "Rejoindre l'association", adhesion_path, class: "btn-primary" %>
+        <%= link_to "Découvrir notre histoire →", histoire_path, class: "btn-secondary" %>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-num">8</div>
+            <div class="stat-lbl">Sections régionales</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">95</div>
+            <div class="stat-lbl">Ans d'histoire</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">22€</div>
+            <div class="stat-lbl">Cotisation annuelle</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">+</div>
+            <div class="stat-lbl">Entraide & fraternité</div>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          Créé le <strong>15 mars 1930</strong> — Siège à Poitiers
+        </div>
+      </div>
+
+      <% if @derniere_actu %>
+        <div class="hero-actu">
+          <div class="hero-actu-label">Dernière actualité</div>
+          <div>
+            <div class="hero-actu-titre"><%= @derniere_actu.titre %></div>
+            <div class="hero-actu-date">
+              <%= @derniere_actu.date_publication.strftime("%-d %B %Y") %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Bandeau missions défilant ── -->
+<div class="missions-ticker" aria-hidden="true">
+  <div class="missions-ticker-track">
+    <span class="missions-item">Entraide mutuelle</span>
+    <span class="missions-item">Mémoire des morts</span>
+    <span class="missions-item">Traditions du corps d'élite</span>
+    <span class="missions-item">Accueil des veuves</span>
+    <span class="missions-item">Solidarité familiale</span>
+    <span class="missions-item">Fraternité d'armes</span>
+    <!-- dupliquer pour le défilement continu -->
+    <span class="missions-item">Entraide mutuelle</span>
+    <span class="missions-item">Mémoire des morts</span>
+    <span class="missions-item">Traditions du corps d'élite</span>
+    <span class="missions-item">Accueil des veuves</span>
+    <span class="missions-item">Solidarité familiale</span>
+    <span class="missions-item">Fraternité d'armes</span>
+  </div>
+</div>
+
+<!-- ── Missions ── -->
+<section class="missions-section">
+  <div class="section-header">
+    <div class="section-label">Notre raison d'être</div>
+    <h2 class="section-title">Nos missions</h2>
+  </div>
+
+  <div class="missions-grid">
+    <div class="mission-card">
+      <div class="mission-icon">&#9876;</div>
+      <h3 class="mission-title">Entraide mutuelle</h3>
+      <p class="mission-text">Soutien moral et matériel entre anciens, en particulier lors des moments difficiles — maladie, deuil, isolement.</p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">&#9993;</div>
+      <h3 class="mission-title">Mémoire des morts</h3>
+      <p class="mission-text">Honorer et perpétuer la mémoire de ceux qui ont servi et sacrifié leur vie pour la France sous les couleurs du RICM.</p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">&#9733;</div>
+      <h3 class="mission-title">Traditions du corps</h3>
+      <p class="mission-text">Préserver et transmettre les traditions séculaires du Régiment d'Infanterie-Chars de Marine, corps d'élite de l'armée française.</p>
+    </div>
+    <div class="mission-card">
+      <div class="mission-icon">&#10084;</div>
+      <h3 class="mission-title">Solidarité familiale</h3>
+      <p class="mission-text">Accueil des veuves et des familles, accompagnement dans les démarches administratives et maintien du lien communautaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sections régionales ── -->
+<section class="sections-section">
+  <div class="sections-header">
+    <div>
+      <div class="section-label">Organisation territoriale</div>
+      <h2 class="section-title">Nos sections<br>régionales</h2>
+    </div>
+    <%= link_to "Voir l'organisation complète →", organisation_path, class: "sections-header-link" %>
+  </div>
+
+  <div class="sections-grid">
+    <% Section.order(:numero).each do |s| %>
+      <div class="section-card">
+        <div class="section-numero"><%= "%02d" % s.numero %></div>
+        <div class="section-nom"><%= s.nom %></div>
+        <div class="section-siege"><%= s.siege %></div>
+        <% if s.active? %>
+          <span class="badge-active">Active</span>
+        <% else %>
+          <span class="badge-dissoute">Dissoute</span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Case direction nationale -->
+    <div class="section-card section-card--direction">
+      <div class="section-numero" style="font-size:2rem; color: rgba(13,27,42,0.2);">+</div>
+      <div class="section-direction-label">Direction Nationale<br>Poitiers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Adhésion ── -->
+<section class="adhesion-section">
+  <div class="adhesion-inner">
+
+    <div>
+      <h2 class="adhesion-title">Devenir membre<br>de l'ANA RICM</h2>
+      <p class="adhesion-intro">
+        Notre association accueille les militaires et civils ayant servi au RICM, ainsi que
+        leurs familles et veuves. Sous l'appellation « Amis du RICM », tout militaire en
+        retraite peut également nous rejoindre.
+      </p>
+
+      <div class="adhesion-steps">
+        <div class="adhesion-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Contacter votre section</div>
+            <p class="step-text">Prenez contact avec la section régionale de votre département</p>
+          </div>
+        </div>
+        <div class="adhesion-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Remplir le formulaire</div>
+            <p class="step-text">Téléchargez et complétez le formulaire adapté à votre situation</p>
+          </div>
+        </div>
+        <div class="adhesion-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Envoyer dossier + chèque</div>
+            <p class="step-text">Formulaire et règlement indissociables, à adresser à votre section</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="adhesion-cards">
+        <a href="#" class="pdf-card">
+          <div class="pdf-icon">&#128196;</div>
+          <div class="pdf-info">
+            <div class="pdf-nom">Anciens & Amis du RICM</div>
+            <p class="pdf-desc">Formulaire d'adhésion — PDF</p>
+          </div>
+          <span class="pdf-arrow">&#8250;</span>
+        </a>
+        <a href="#" class="pdf-card">
+          <div class="pdf-icon">&#128196;</div>
+          <div class="pdf-info">
+            <div class="pdf-nom">Veuves</div>
+            <p class="pdf-desc">Formulaire d'adhésion spécifique — PDF</p>
+          </div>
+          <span class="pdf-arrow">&#8250;</span>
+        </a>
+      </div>
+
+      <div class="tarifs-grid">
+        <div class="tarif">
+          <div class="tarif-price">22€</div>
+          <div class="tarif-label">Cotisation Anciens & Amis / an</div>
+        </div>
+        <div class="tarif">
+          <div class="tarif-price">9€</div>
+          <div class="tarif-label">Cotisation Veuves / an</div>
+        </div>
+      </div>
+
+      <p class="tarifs-note">
+        Chèque à l'ordre de <strong>ANA RICM</strong> — à adresser à votre section régionale.
+        Adhésion effective à réception du formulaire et encaissement du chèque.
+      </p>
+    </div>
+
+  </div>
+</section>

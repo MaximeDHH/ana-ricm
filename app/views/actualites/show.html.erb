@@ -1,0 +1,43 @@
+<% content_for :title, @actualite.titre %>
+<% content_for :description, @actualite.resume(160) %>
+
+<!-- ── En-tête article ── -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb">
+      <%= link_to "Accueil", root_path %><span>·</span>
+      <%= link_to "Actualités", actualites_path %><span>·</span>
+      Article
+    </div>
+    <div class="page-header-label">
+      <%= @actualite.date_publication.strftime("%-d %B %Y") %>
+    </div>
+    <h1 class="page-header-title" style="font-size: clamp(1.75rem, 3vw, 3rem);">
+      <%= @actualite.titre %>
+    </h1>
+  </div>
+</header>
+
+<!-- ── Contenu article ── -->
+<section class="article-section">
+  <div class="article-inner">
+
+    <div class="article-meta">
+      <span class="article-date"><%= @actualite.date_publication.strftime("%-d %B %Y") %></span>
+    </div>
+
+    <div class="article-rule"></div>
+
+    <div class="article-content">
+      <% @actualite.contenu.split("\n\n").each do |para| %>
+        <% next if para.strip.empty? %>
+        <p><%= para.strip %></p>
+      <% end %>
+    </div>
+
+    <%= link_to actualites_path, class: "article-back" do %>
+      &#8592; Retour aux actualités
+    <% end %>
+
+  </div>
+</section>

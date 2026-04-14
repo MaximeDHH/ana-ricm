@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <div class="navbar-inner">
+    <%= link_to root_path, class: "navbar-brand" do %>
+      <%= image_tag "insigne-ricm.png", alt: "Insigne RICM", class: "brand-insigne" %>
+      <span class="brand-text"><span class="brand-ana">ANA</span> RICM</span>
+    <% end %>
+
+    <ul class="navbar-links">
+      <li><%= link_to "Accueil",       root_path,          class: nav_link_class(root_path) %></li>
+      <li><%= link_to "Actualités",    actualites_path,    class: nav_link_class(actualites_path) %></li>
+      <li><%= link_to "Organisation",  organisation_path,  class: nav_link_class(organisation_path) %></li>
+      <li><%= link_to "Histoire",      histoire_path,      class: nav_link_class(histoire_path) %></li>
+      <li><%= link_to "Contact",       contact_path,       class: nav_link_class(contact_path) %></li>
+    </ul>
+
+    <%= link_to "Adhérer", adhesion_path, class: "btn-primary navbar-cta" %>
+  </div>
+</nav>

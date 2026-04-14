@@ -1,0 +1,19 @@
+<% content_for :title, "Modifier l'actualité" %>
+
+<div class="admin-page">
+  <div class="admin-page-header">
+    <div>
+      <h1 class="admin-page-title">Modifier l'actualité</h1>
+      <p class="admin-page-count">Créée le <%= @actualite.created_at.strftime("%-d %B %Y") %></p>
+    </div>
+    <div style="display:flex; gap:0.75rem; align-items:center;">
+      <%= link_to "Voir sur le site →", actualite_path(@actualite), target: "_blank",
+          class: "admin-action-link" %>
+      <%= link_to "← Retour", admin_actualites_path, class: "admin-btn-secondary" %>
+    </div>
+  </div>
+
+  <div class="admin-form-card">
+    <%= render "form", actualite: @actualite %>
+  </div>
+</div>

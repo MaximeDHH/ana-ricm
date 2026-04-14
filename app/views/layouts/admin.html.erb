@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title><%= content_for?(:title) ? yield(:title) + " — Admin ANA RICM" : "Admin ANA RICM" %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <%= stylesheet_link_tag "tailwind" %>
+  </head>
+
+  <body class="admin-body">
+
+    <% if current_admin %>
+      <header class="admin-topbar">
+        <div class="admin-topbar-inner">
+          <div class="admin-topbar-brand">
+            <span class="admin-brand-dot">◆</span>
+            <span>ANA RICM <span class="admin-brand-sub">— Administration</span></span>
+          </div>
+          <nav class="admin-topbar-nav">
+            <%= link_to "Actualités", admin_actualites_path,
+                class: "admin-nav-link #{controller_name == 'actualites' ? 'active' : ''}" %>
+            <%= button_to "Déconnexion", admin_logout_path, method: :delete,
+                class: "admin-nav-logout" %>
+          </nav>
+        </div>
+      </header>
+    <% end %>
+
+    <main class="admin-main">
+      <% if flash[:notice].present? %>
+        <div class="admin-flash admin-flash--notice"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert].present? %>
+        <div class="admin-flash admin-flash--alert"><%= flash[:alert] %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+
+  </body>
+</html>

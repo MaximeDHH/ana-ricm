@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* ── Custom CSS ── */
+@import "../stylesheets/application.css";
+@import "../stylesheets/navbar.css";
+@import "../stylesheets/footer.css";
+@import "../stylesheets/hero.css";
+@import "../stylesheets/missions.css";
+@import "../stylesheets/sections.css";
+@import "../stylesheets/adhesion.css";
+@import "../stylesheets/pages.css";
+@import "../stylesheets/admin.css";

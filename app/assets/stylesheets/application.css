@@ -1,0 +1,108 @@
+/*
+ * ANA RICM — Styles globaux
+ * Palette navy/or/crème · Playfair Display · Barlow
+ */
+
+:root {
+  --navy:       #0d1b2a;
+  --navy-mid:   #162535;
+  --navy-dark:  #080f17;
+  --gold:       #b8922a;
+  --gold-light: #d4a843;
+  --cream:      #f5f0e8;
+  --cream-dark: #ede5d4;
+  --red:        #8b1a1a;
+  --green:      #1a5c2a;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Barlow', system-ui, sans-serif;
+  --font-nav:     'Barlow Condensed', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  background-color: var(--navy);
+  color: var(--cream);
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Typographie ── */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* ── Boutons ── */
+.btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background-color: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--gold);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background-color: transparent;
+  color: var(--cream);
+  font-family: var(--font-nav);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid rgba(245, 240, 232, 0.4);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── Badges statuts sections ── */
+.badge-active {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgba(26, 92, 42, 0.2);
+  color: #4caf72;
+  border: 1px solid rgba(76, 175, 114, 0.4);
+}
+
+.badge-dissoute {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-nav);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background-color: rgba(139, 26, 26, 0.2);
+  color: #e05252;
+  border: 1px solid rgba(224, 82, 82, 0.4);
+}
